@@ -7,6 +7,7 @@ import confetti from 'canvas-confetti';
 import { SECTOR_MAP, SECTORS } from '@/data/sectors';
 import { generateSectorWorkbook } from '@/lib/excelGenerator';
 import {
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
   CheckCircle2,
   Download,
   FileSpreadsheet,
@@ -81,7 +82,7 @@ function SuccessContent() {
       });
       const data = await res.json();
       if (data.url || data.checkoutUrl) {
-        window.location.href = data.url || data.checkoutUrl;
+        await openPolarCheckoutPopup(data.url || data.checkoutUrl);
       }
     } catch (e) {
       console.error(e);

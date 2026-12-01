@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { SectorData } from '@/types';
 import {
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
   TrendingUp,
   DollarSign,
   Percent,
@@ -48,7 +49,7 @@ export default function FinancialSimulator({ sector, onUnlock }: Props) {
       });
       const data = await res.json();
       if (data?.url) {
-        window.location.href = data.url;
+        await openPolarCheckoutPopup(data.url);
       } else {
         alert(data?.error || 'Payment gateway temporarily unavailable. Please try again shortly.');
       }
