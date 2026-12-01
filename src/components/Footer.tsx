@@ -93,7 +93,7 @@ export default function Footer() {
 
             <div className="pt-4 border-t border-zinc-900">
               <span className="text-[11px] text-zinc-500">
-                Secure Merchant Processor: <strong>LemonSqueezy</strong>
+                Secure Merchant Processor: <strong>Polar (polar.sh)</strong>
               </span>
             </div>
           </div>

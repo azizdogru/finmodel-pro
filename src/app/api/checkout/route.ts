@@ -1,3 +1,4 @@
+import { createPolarCheckoutSession, POLAR_PRODUCTS } from '@/lib/polar';
 import { NextResponse } from 'next/server';
 import { SECTOR_MAP } from '@/data/sectors';
 import { createDownloadToken } from '@/lib/downloadAuth';
@@ -46,93 +47,19 @@ export async function POST(req: Request) {
     const downloadToken = createDownloadToken('finmodel_download');
     const redirectUrl = `${baseUrl}/success?plan=${plan}${sectorSlug ? `&sector=${sectorSlug}` : ''}&token=${encodeURIComponent(downloadToken)}`;
 
-    const apiKey = process.env.LEMONSQUEEZY_API_KEY;
-    const storeId = process.env.LEMONSQUEEZY_STORE_ID || '502656';
-    const variantId = process.env.LEMONSQUEEZY_VARIANT_ID || '2280326';
-
-    // 1. Attempt dynamic LemonSqueezy checkout session creation
-    if (apiKey) {
-      try {
-        const lsRes = await fetch('https://api.lemonsqueezy.com/v1/checkouts', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            Accept: 'application/vnd.api+json',
-            'Content-Type': 'application/vnd.api+json',
-          },
-          body: JSON.stringify({
-            data: {
-              type: 'checkouts',
-              attributes: {
-                custom_price: priceCents,
-                product_options: {
-                  name: productName,
-                  description: productDescription,
-                  redirect_url: redirectUrl,
-                },
-                checkout_data: {
-                  email: email || undefined,
-                  custom: {
-                    site: 'finmodel-pro',
-                    sector: sectorSlug || 'all',
-                    plan: plan,
-                  },
-                },
-              },
-              relationships: {
-                store: {
-                  data: {
-                    type: 'stores',
-                    id: String(storeId),
-                  },
-                },
-                variant: {
-                  data: {
-                    type: 'variants',
-                    id: String(variantId),
-                  },
-                },
-              },
-            },
-          }),
-        });
-
-        if (lsRes.ok) {
-          const lsData = await lsRes.json();
-          const checkoutUrl = lsData?.data?.attributes?.url;
-          if (checkoutUrl) {
-            return NextResponse.json({ url: checkoutUrl, checkoutUrl });
-          }
-        } else {
-          const errText = await lsRes.text();
-          console.warn('LemonSqueezy API checkout session returned error:', lsRes.status, errText);
-        }
-      } catch (apiErr) {
-        console.warn('LemonSqueezy API error, falling back to direct URL:', apiErr);
-      }
-    }
-
-    // 2. Direct Fallback using LemonSqueezy Buy URL if explicitly configured for this product
-    const fallbackBaseUrl = process.env.LEMONSQUEEZY_CHECKOUT_URL;
-
-    if (!fallbackBaseUrl || fallbackBaseUrl.includes('44ba076c-b57d-429b-af3d-6962ccf4dc46')) {
-      return NextResponse.json(
-        { error: 'Payment gateway temporarily unavailable. Please try again shortly.' },
-        { status: 503 }
-      );
-    }
-
-    const fallbackUrlObj = new URL(fallbackBaseUrl);
-    fallbackUrlObj.searchParams.set('checkout[custom][sector]', sectorSlug || 'all');
-    fallbackUrlObj.searchParams.set('checkout[custom][plan]', plan);
-    fallbackUrlObj.searchParams.set('checkout[success_url]', redirectUrl);
-    const validEmail = getValidEmail(email);
-      if (validEmail) fallbackUrlObj.searchParams.set('checkout[email]', validEmail);
-
-    return NextResponse.json({
-      url: fallbackUrlObj.toString(),
-      checkoutUrl: fallbackUrlObj.toString(),
+    const tierCfg = POLAR_PRODUCTS.BY_CENTS[priceCents] || POLAR_PRODUCTS.BY_CENTS[2900];
+    const sep = redirectUrl.includes('?') ? '&' : '?';
+    const polarRes = await createPolarCheckoutSession({
+      productId: tierCfg.id,
+      fallbackCheckoutUrl: tierCfg.url,
+      successUrl: `${redirectUrl}${sep}checkout_id={CHECKOUT_ID}`,
+      returnUrl: baseUrl,
+      site: 'finmodel-pro',
+      tier: plan,
+      docTitle: productName,
+      customerEmail: typeof email === 'string' ? email : null,
     });
+    return NextResponse.json({ url: polarRes.url, checkoutUrl: polarRes.url });
   } catch (error) {
     console.error('Checkout route error:', error);
     return NextResponse.json(
