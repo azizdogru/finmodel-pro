@@ -1,9 +1,9 @@
 'use client';
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
 
 import React, { useState, useMemo } from 'react';
 import { SectorData } from '@/types';
 import {
-import { openPolarCheckoutPopup } from '@/lib/polarClient';
   TrendingUp,
   DollarSign,
   Percent,
