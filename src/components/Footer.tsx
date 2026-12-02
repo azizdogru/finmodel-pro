@@ -109,6 +109,7 @@ export default function Footer() {
             © {new Date().getFullYear()} FinModelPro. All rights reserved. Built for operational planning, bank loans, and venture capital due diligence.
           </div>
           <div className="flex gap-4">
+            <Link href="/about" className="hover:text-slate-300 transition">About Us</Link>
             <Link href="/privacy" className="hover:text-slate-300 transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 transition">Terms of Service</Link>
             <Link href="/vs/legalzoom" className="hover:text-slate-300 transition">vs LegalZoom</Link>
