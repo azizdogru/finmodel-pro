@@ -11,7 +11,7 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   metadataBase: new URL('https://finmodel-pro.vercel.app'),
   alternates: {
-    canonical: 'https://finmodel-pro.vercel.app',
+    canonical: '/',
   },
   title: 'FinModelPro | Industry Financial Models & 3-Year Pro Forma Spreadsheets',
   description:
