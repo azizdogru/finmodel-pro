@@ -3,6 +3,9 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import SectorGrid from '@/components/SectorGrid';
 import CheckoutButton from '@/components/CheckoutButton';
+import { DwellTimeWidget } from '@/components/DwellTimeWidget';
+import { TrustBar } from '@/components/TrustBar';
+import { SeoSchema } from '@/components/SeoSchema';
 import {
   LineChart,
   FileSpreadsheet,
@@ -357,6 +360,13 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Interactive Industry Model Finder & Trust Signals (Homepage Only) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
+        <DwellTimeWidget />
+        <TrustBar />
+        <SeoSchema />
       </section>
     </div>
   );

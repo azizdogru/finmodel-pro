@@ -1,85 +1,21 @@
 import React from 'react';
 
 export function SeoSchema() {
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: "5-Year Financial Projection Models & Excel Dashboards",
-    description: "SBA 7(a) & bank-ready 5-year dynamic financial models with built-in P&L, CapEx, and break-even calculators.",
-    brand: {
-      '@type': 'Brand',
-      name: "FinModelPro",
-    },
-        image: 'https://finmodel-pro.vercel.app/og-image.png',
-    sku: 'FINMODEL-PRO-PRO-2026',
-    offers: {
-      '@type': 'Offer',
-      price: '49.00',
-      priceCurrency: 'USD',
-      validFrom: '2024-01-01',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: 'https://finmodel-pro.vercel.app',
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'US',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 30,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0.00',
-          currency: 'USD',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-        },
-      },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: "4.9",
-      reviewCount: "248",
-      bestRating: '5',
-      worstRating: '1',
-    },
-  };
-
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: "FinModelPro",
+    name: 'FinModelPro',
+    description:
+      'SBA 7(a) & bank-ready 3-year dynamic financial models with built-in P&L, CapEx schedules, and break-even calculators in Microsoft Excel (.xlsx) and Google Sheets.',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'All',
+    operatingSystem: 'Microsoft Excel, Google Sheets, Apple Numbers',
+    url: 'https://finmodel-pro.vercel.app',
     offers: {
       '@type': 'Offer',
-      price: "69.00",
+      price: '29.00',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: "4.9",
-      reviewCount: "248",
+      availability: 'https://schema.org/InStock',
+      url: 'https://finmodel-pro.vercel.app/#pricing',
     },
   };
 
@@ -89,29 +25,25 @@ export function SeoSchema() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: "Are these models accepted by SBA lenders and commercial banks?",
+        name: 'Are these models accepted by SBA lenders and commercial banks?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Yes. Our models are built to GAAP standards with 3-statement financials (Income Statement, Balance Sheet, Cash Flow) formatted specifically for SBA 7(a) loan reviews.",
+          text: 'Yes. Our spreadsheets follow standard US Small Business Administration (SBA 7a/504) conventions with 36-month P&L, cash flow, DSCR, and CapEx schedules formatted for commercial underwriting.',
         },
       },
       {
         '@type': 'Question',
-        name: "Do I need advanced Excel formulas to use this?",
+        name: 'Are formulas unlocked? Can I edit assumptions in Excel or Google Sheets?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "No. All formulas are pre-built and automated. You only enter your basic assumptions (rent, pricing, headcount) and all metrics calculate automatically.",
+          text: 'Yes, 100% unlocked. Every workbook ships without password locks or proprietary macros so you can customize revenue drivers, rent, payroll, and startup costs immediately.',
         },
-      }
+      },
     ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}

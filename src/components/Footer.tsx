@@ -1,9 +1,3 @@
-import { SisterTools } from './SisterTools';
-import { TrustBar } from './TrustBar';
-import { SeoSchema } from './SeoSchema';
-import { DwellTimeWidget } from './DwellTimeWidget';
-import { OrderBumpCard } from './OrderBumpCard';
-
 import React from 'react';
 import Link from 'next/link';
 import { LineChart, ShieldCheck, Lock, CheckCircle2 } from 'lucide-react';
@@ -15,9 +9,6 @@ export default function Footer() {
   return (
     <footer className="border-t border-zinc-800 bg-zinc-950 text-zinc-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <DwellTimeWidget />
-        <OrderBumpCard />
-        <TrustBar />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Column 1: Brand Info */}
           <div className="space-y-4 md:col-span-1">
@@ -99,16 +90,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-
-        <SisterTools />
-
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-800/80 pt-6 text-xs text-zinc-500 sm:flex-row">
 
           <div>
             © {new Date().getFullYear()} FinModelPro. All rights reserved. Built for operational planning, bank loans, and venture capital due diligence.
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link href="/about" className="hover:text-slate-300 transition">About Us</Link>
             <Link href="/contact" className="hover:text-slate-300 transition">Contact</Link>
             <Link href="/disclaimer" className="hover:text-slate-300 transition">Disclaimer &amp; Refund</Link>
@@ -119,8 +106,6 @@ export default function Footer() {
             <Link href="/#faq" className="hover:text-zinc-300">FAQ</Link>
           </div>
         </div>
-
-              <SeoSchema />
       </div>
     </footer>
   );

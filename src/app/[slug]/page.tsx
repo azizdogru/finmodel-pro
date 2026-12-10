@@ -71,76 +71,21 @@ export default function SectorPseoPage({ params }: Props) {
   const pageUrl = `${baseUrl}/${sector.slug}`;
   const pageDescription = sector.metaDescription || sector.heroSubtitle;
 
-  // Structured Data Schemas
-  const productSchema = {
+  // Structured Data Schemas (clean SoftwareApplication for digital Excel/Sheets templates — no physical postal ReturnByMail or fabricated rating)
+  const softwareSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'SoftwareApplication',
     name: `${sector.name} 3-Year Financial Model Template (Excel & Google Sheets)`,
     description: pageDescription,
-    image: `${baseUrl}/icon.png`,
-    sku: `FINMODEL-${sector.slug.toUpperCase()}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Microsoft Excel, Google Sheets, Apple Numbers',
+    url: pageUrl,
     offers: {
       '@type': 'Offer',
       price: '29.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: pageUrl,
-      validFrom: '2024-01-01',
-      priceValidUntil: '2027-12-31',
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'US',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 30,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0.00',
-          currency: 'USD',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'DAY',
-          },
-        },
-      },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '134',
-      bestRating: '5',
-    },
-  };
-
-  const softwareSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: `${sector.name} Pro Forma Spreadsheet`,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Microsoft Excel, Google Sheets, Apple Numbers',
-    offers: {
-      '@type': 'Offer',
-      price: '29.00',
-      priceCurrency: 'USD',
     },
   };
 
@@ -188,10 +133,6 @@ export default function SectorPseoPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       {/* Structured Data Script Tags */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}

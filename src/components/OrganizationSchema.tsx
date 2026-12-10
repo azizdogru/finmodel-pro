@@ -5,18 +5,13 @@ export function OrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': 'https://finmodel-pro.vercel.app/#organization',
-    name: 'FinModel Pro',
+    name: 'FinModelPro',
     url: 'https://finmodel-pro.vercel.app',
-    parentOrganization: {
-      '@type': 'Organization',
-      name: 'Legal Delivery Portal',
-      url: 'https://legaldeliveryportal.com',
-    },
     founder: {
       '@type': 'Person',
       name: 'Aziz Dogru',
       honorificSuffix: 'LL.B.',
-      jobTitle: 'Founder & Legal Document Architect',
+      jobTitle: 'Founder & Financial Systems Architect',
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'Hacettepe University Faculty of Law',
