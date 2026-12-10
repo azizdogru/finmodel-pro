@@ -103,7 +103,9 @@ export async function POST(req: NextRequest) {
 
       const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://finmodel-pro.vercel.app';
       const downloadToken = createDownloadToken('finmodel_download', 720); // 30-day validity
-      const accessUrl = `${baseUrl}/success?order=${orderNumber}&token=${encodeURIComponent(downloadToken)}`;
+      const planParam = typeof customData.plan === 'string' ? customData.plan : typeof customData.tier === 'string' ? customData.tier : 'single';
+      const sectorParam = typeof customData.sector === 'string' ? customData.sector : '';
+      const accessUrl = `${baseUrl}/success?order=${orderNumber}&plan=${encodeURIComponent(planParam)}${sectorParam ? `&sector=${encodeURIComponent(sectorParam)}` : ''}&token=${encodeURIComponent(downloadToken)}`;
 
       // Automated email delivery via Resend API
       const resendApiKey = process.env.RESEND_API_KEY;
