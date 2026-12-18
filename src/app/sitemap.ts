@@ -3,7 +3,7 @@ import { ALL_SECTOR_SLUGS } from '@/data/sectors';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://finmodel-pro.vercel.app';
-  const lastModified = new Date();
+  const lastModified = new Date('2026-12-18T00:00:00.000Z');
 
   const sectorRoutes: MetadataRoute.Sitemap = ALL_SECTOR_SLUGS.map((slug) => ({
     url: `${baseUrl}/${slug}`,
@@ -15,19 +15,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-18T00:00:00.000Z'),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-18T00:00:00.000Z'),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/disclaimer`,
-      lastModified: new Date(),
+      lastModified: new Date('2026-12-18T00:00:00.000Z'),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
