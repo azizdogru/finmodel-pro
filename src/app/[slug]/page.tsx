@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SECTORS, SECTOR_MAP, ALL_SECTOR_SLUGS } from '@/data/sectors';
+import { SECTOR_FINANCE_PROFILES } from '@/data/sectorFinanceProfiles';
 import FinancialSimulator from '@/components/FinancialSimulator';
 import ExcelPreviewModal from '@/components/ExcelPreviewModal';
 import CheckoutButton from '@/components/CheckoutButton';
@@ -37,12 +38,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://finmodel-pro.vercel.app';
   const pageUrl = `${baseUrl}/${sector.slug}`;
+  const profile = SECTOR_FINANCE_PROFILES[sector.slug];
   const metaTitle =
     sector.metaTitle ||
     `${sector.name} Financial Model Template (Excel & Sheets) | 3-Year Pro Forma`;
-  const metaDescription =
-    sector.metaDescription ||
-    `Bank-ready 3-year dynamic financial model for ${sector.name.toLowerCase()}. Includes dynamic P&L, CapEx schedules, and instant Excel / Google Sheets delivery.`;
+  const metaDescription = profile
+    ? `${sector.name} 3-year Excel & Google Sheets financial model covering ${profile.revenueDrivers.toLowerCase()}. Benchmark ${sector.grossMarginBenchmark}% gross margin, ${sector.initialCapexRange} CapEx.`
+    : sector.metaDescription ||
+      `Bank-ready 3-year dynamic financial model for ${sector.name.toLowerCase()}. Includes dynamic P&L, CapEx schedules, and instant Excel / Google Sheets delivery.`;
 
   return {
     title: metaTitle,
@@ -69,7 +72,21 @@ export default function SectorPseoPage({ params }: Props) {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://finmodel-pro.vercel.app';
   const pageUrl = `${baseUrl}/${sector.slug}`;
-  const pageDescription = sector.metaDescription || sector.heroSubtitle;
+  const profile = SECTOR_FINANCE_PROFILES[sector.slug];
+  const pageDescription = profile
+    ? `${sector.name} 3-year Excel & Google Sheets financial model covering ${profile.revenueDrivers.toLowerCase()}.`
+    : sector.metaDescription || sector.heroSubtitle;
+
+  const activeFaqs = profile
+    ? [
+        { question: profile.uniqueFaq1Q, answer: profile.uniqueFaq1A },
+        { question: profile.uniqueFaq2Q, answer: profile.uniqueFaq2A },
+        {
+          question: `What file formats are included in the ${sector.name} financial model?`,
+          answer: `You receive an unlocked Microsoft Excel (.xlsx) workbook and a Google Sheets copy with live formulas for 36-month P&L, CapEx (${sector.initialCapexRange}), and ${sector.volumeUnit.toLowerCase()} sensitivity.`,
+        },
+      ]
+    : sector.faqs;
 
   // Structured Data Schemas (clean SoftwareApplication for digital Excel/Sheets templates — no physical postal ReturnByMail or fabricated rating)
   const softwareSchema = {
@@ -92,7 +109,7 @@ export default function SectorPseoPage({ params }: Props) {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: sector.faqs.map((faq) => ({
+    mainEntity: activeFaqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -127,8 +144,13 @@ export default function SectorPseoPage({ params }: Props) {
     ],
   };
 
-  // Other related sectors for internal linking
-  const relatedSectors = SECTORS.filter((s) => s.slug !== sector.slug).slice(0, 6);
+  // Deterministic rotated internal linking so every sector page links to distinct peers
+  const currentIdx = SECTORS.findIndex((s) => s.slug === sector.slug);
+  const rotatedPool =
+    currentIdx >= 0
+      ? [...SECTORS.slice(currentIdx + 1), ...SECTORS.slice(0, currentIdx)]
+      : SECTORS.filter((s) => s.slug !== sector.slug);
+  const relatedSectors = rotatedPool.slice(0, 6);
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -184,7 +206,9 @@ export default function SectorPseoPage({ params }: Props) {
 
             {/* Subtitle */}
             <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-8">
-              {sector.heroSubtitle}
+              {profile
+                ? `3-year dynamic Excel & Google Sheets pro forma tailored for ${sector.name.toLowerCase()}—modeling ${profile.revenueDrivers.toLowerCase()}, ${sector.grossMarginBenchmark}% benchmark gross margin, and ${sector.initialCapexRange} startup CapEx.`
+                : sector.heroSubtitle}
             </p>
 
             {/* Benchmark Highlights */}
@@ -328,14 +352,59 @@ export default function SectorPseoPage({ params }: Props) {
                 </tr>
                 <tr className="text-xs text-zinc-400 font-sans">
                   <td className="py-2 px-4 pl-8">Net Profit Margin %</td>
-                  <td className="py-2 px-4 text-right font-mono font-bold text-white">%{sector.proFormaYears[0].marginPercent}</td>
-                  <td className="py-2 px-4 text-right font-mono font-bold text-white">%{sector.proFormaYears[1].marginPercent}</td>
-                  <td className="py-2 px-4 text-right font-mono font-bold text-white">%{sector.proFormaYears[2].marginPercent}</td>
+                  <td className="py-2 px-4 text-right font-mono font-bold text-white">{sector.proFormaYears[0].marginPercent}%</td>
+                  <td className="py-2 px-4 text-right font-mono font-bold text-white">{sector.proFormaYears[1].marginPercent}%</td>
+                  <td className="py-2 px-4 text-right font-mono font-bold text-white">{sector.proFormaYears[2].marginPercent}%</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
+
+        {/* 2b. Sector-Specific Financial Architecture & Underwriting Brief */}
+        {profile && (
+          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:p-8">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 mb-2">
+              <FileSpreadsheet className="h-4 w-4" />
+              <span>{sector.industry} Underwriting Architecture</span>
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-6">
+              {sector.name}: Key Drivers, Cost Structure &amp; Lender Checks
+            </h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+                  Primary Revenue Drivers
+                </div>
+                <p className="text-xs leading-relaxed text-zinc-300">{profile.revenueDrivers}.</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+                  Direct COGS &amp; Variable Costs
+                </div>
+                <p className="text-xs leading-relaxed text-zinc-300">{profile.cogsDrivers}.</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+                  Core Startup CapEx Focus
+                </div>
+                <p className="text-xs leading-relaxed text-zinc-300">{profile.capexFocus}.</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4 md:col-span-1 lg:col-span-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1.5">
+                  What SBA &amp; Commercial Lenders Scrutinize
+                </div>
+                <p className="text-xs leading-relaxed text-zinc-300">{profile.lenderFocus}.</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-teal-400 mb-1.5">
+                  Tracked Operating KPIs
+                </div>
+                <p className="text-xs leading-relaxed text-zinc-300">{profile.keyKpis}.</p>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* 3. Startup CapEx & Initial Budget */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -346,17 +415,16 @@ export default function SectorPseoPage({ params }: Props) {
               <span>Capital Expenditure (CapEx) Schedule</span>
             </div>
             <h3 className="text-xl font-bold text-white mb-4">
-              Itemized Startup Equipment & Build-Out Budget
+              {sector.name} Startup Budget ({sector.initialCapexRange})
             </h3>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {sector.capexItems.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3.5 flex items-start justify-between gap-3"
+                  className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3.5 flex items-center justify-between gap-3"
                 >
                   <div>
                     <div className="text-sm font-semibold text-zinc-200">{item.name}</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">{item.description}</div>
                     <span className="inline-block mt-1 text-[10px] rounded bg-zinc-800 px-1.5 py-0.5 text-zinc-400">
                       {item.category}
                     </span>
@@ -378,18 +446,15 @@ export default function SectorPseoPage({ params }: Props) {
                 <span>Monthly Fixed Operating Overhead (OPEX)</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-4">
-                Rent, Payroll & Operational Fixed Burdens
+                {sector.name} Monthly Fixed Costs
               </h3>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {sector.monthlyOpexItems.map((item, idx) => (
                   <div
                     key={idx}
                     className="flex items-center justify-between text-xs py-2 border-b border-zinc-800/60"
                   >
-                    <div>
-                      <span className="font-medium text-zinc-200">{item.category}</span>
-                      <p className="text-[11px] text-zinc-500">{item.notes}</p>
-                    </div>
+                    <span className="font-medium text-zinc-200">{item.category}</span>
                     <span className="font-mono font-bold text-zinc-300 shrink-0">
                       ${item.monthlyAmount.toLocaleString()} / mo
                     </span>
@@ -405,14 +470,14 @@ export default function SectorPseoPage({ params }: Props) {
                 <span>Revenue Streams Distribution</span>
               </div>
               <h3 className="text-xl font-bold text-white mb-4">
-                Product & Service Sales Mix
+                {sector.name} Sales Mix
               </h3>
               <div className="space-y-3">
                 {sector.revenueStreams.map((stream, idx) => (
                   <div key={idx}>
                     <div className="flex justify-between text-xs mb-1">
                       <span className="font-medium text-zinc-200">{stream.name}</span>
-                      <span className="font-bold text-emerald-400">%{stream.sharePercent}</span>
+                      <span className="font-bold text-emerald-400">{stream.sharePercent}%</span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
                       <div
@@ -420,7 +485,6 @@ export default function SectorPseoPage({ params }: Props) {
                         className="h-full bg-emerald-500 rounded-full"
                       />
                     </div>
-                    <p className="text-[11px] text-zinc-500 mt-1">{stream.description}</p>
                   </div>
                 ))}
               </div>
@@ -474,40 +538,26 @@ export default function SectorPseoPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 5. Big Bundle Order Bump Banner */}
-        <section className="rounded-2xl border-2 border-emerald-500/50 bg-gradient-to-b from-emerald-950/40 via-zinc-900 to-zinc-950 p-8 text-center relative overflow-hidden">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 mb-3">
-            <Sparkles className="h-4 w-4" />
-            <span>Most Popular Option for Founders</span>
+        {/* 5. Compact Bundle Upgrade Banner */}
+        <section className="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/35 via-zinc-900 to-zinc-950 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 mb-1.5">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>All-Access Founder Bundle</span>
+            </div>
+            <h2 className="text-xl font-black text-white sm:text-2xl">
+              Compare {sector.name} With All 48 Industry Models ($49)
+            </h2>
+            <p className="mt-1.5 text-xs text-zinc-400 sm:text-sm">
+              Includes all 48 Excel &amp; Google Sheets workbooks plus pitch-deck financial tables for a single one-time payment.
+            </p>
           </div>
-          <h2 className="text-2xl font-black text-white sm:text-4xl">
-            Get All 48 Industry Financial Models for One Price
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-300 sm:text-base">
-            Instead of purchasing just {sector.name} for $29; <strong>unlock all 48 industries, investor pitch deck slides, and lifetime updates for only $49</strong>.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-300">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              <span>48 Distinct Excel & Sheets Workbooks</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              <span>Investor Pitch Deck Financial Slides</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              <span>Free Lifetime Future Model Updates</span>
-            </div>
-          </div>
-
-          <div className="mt-8 flex justify-center">
+          <div className="shrink-0">
             <CheckoutButton
               sectorSlug={sector.slug}
               plan="bundle"
               variant="bundle"
-              label="Download All 48 Models for $49 (Lifetime)"
+              label="Unlock All 48 Models — $49"
             />
           </div>
         </section>
@@ -519,10 +569,10 @@ export default function SectorPseoPage({ params }: Props) {
             <span>Frequently Asked Questions</span>
           </div>
           <h2 className="text-2xl font-bold text-white mb-6">
-            Everything You Need to Know About {sector.name} Financial Model
+            {sector.name} Financial Model FAQ
           </h2>
           <div className="space-y-4">
-            {sector.faqs.map((faq, idx) => (
+            {activeFaqs.map((faq, idx) => (
               <div
                 key={idx}
                 className="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-4 md:p-5"
