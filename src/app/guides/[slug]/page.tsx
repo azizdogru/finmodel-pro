@@ -91,7 +91,7 @@ export default function FinGuideDetailPage({ params }: Props) {
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
@@ -228,6 +228,6 @@ export default function FinGuideDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
