@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const host = 'finmodel-pro.vercel.app';
-  const key = '8f3e2a9b6c1d4e7f8a0b2c4d6e8f1a3b';
+  const key = 'd1ff1285a5099785430e038d9e0a50c3';
   const keyLocation = `https://${host}/${key}.txt`;
 
   const urls = [

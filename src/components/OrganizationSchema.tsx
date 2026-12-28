@@ -11,7 +11,7 @@ export function OrganizationSchema() {
       '@type': 'Person',
       name: 'Aziz Dogru',
       honorificSuffix: 'LL.B.',
-      jobTitle: 'Founder & Financial Systems Architect',
+      jobTitle: 'Founder & Financial Modeling Systems Builder',
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'Hacettepe University Faculty of Law',
@@ -21,7 +21,6 @@ export function OrganizationSchema() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      email: 'support@legaldeliveryportal.com',
       url: 'https://finmodel-pro.vercel.app/contact',
       availableLanguage: 'English',
     },

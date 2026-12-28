@@ -59,6 +59,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: pageUrl,
       siteName: 'FinModelPro',
       type: 'website',
+      images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: ['/og-image.png'],
     },
   };
 }
@@ -92,6 +97,7 @@ export default function SectorPseoPage({ params }: Props) {
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    dateModified: '2026-12-28',
     name: `${sector.name} 3-Year Financial Model Template (Excel & Google Sheets)`,
     description: pageDescription,
     applicationCategory: 'BusinessApplication',

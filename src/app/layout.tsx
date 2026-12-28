@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     url: 'https://finmodel-pro.vercel.app',
     siteName: 'FinModelPro',
     type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   verification: {
     google: 'google4a281205e868ab2c',
