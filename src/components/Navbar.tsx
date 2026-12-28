@@ -61,6 +61,12 @@ export default function Navbar({ onOpenCheckout }: Props) {
             Pricing
           </Link>
           <Link
+            href="/guides"
+            className="hover:text-emerald-400 transition-colors"
+          >
+            Guides
+          </Link>
+          <Link
             href="/#faq"
             className="hover:text-emerald-400 transition-colors"
           >

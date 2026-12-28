@@ -80,6 +80,11 @@ export default function Footer() {
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                 <span>Free Lifetime Updates Included</span>
               </li>
+              <li className="pt-1">
+                <Link href="/guides" className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">
+                  SBA &amp; Financial Modeling Guides
+                </Link>
+              </li>
             </ul>
 
             <div className="pt-4 border-t border-zinc-900">
